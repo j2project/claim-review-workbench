@@ -23,7 +23,8 @@
   .sheet i[data-marked]::before, .sheet i[data-marked]::after { background: var(--app-accent); }
   .sheet .j-tile { position: absolute; inset-inline-start: -2.75rem; inset-block-start: -0.25rem; border: 2px solid var(--app-accent); background: var(--surface-raised); }
 }
-@media (forced-colors: active) { .sheet i::before, .sheet i::after { forced-color-adjust: none; } }
+/* In high contrast mode the tint is gone, so a frame marks the line. */
+@media (forced-colors: active) { .sheet i::before, .sheet i::after { forced-color-adjust: none; } .sheet i[data-marked] { outline: 2px solid CanvasText; } }
 .about-list { list-style: revert; padding-inline-start: 1.25em; display: grid; gap: var(--space-1); }
 .j-tabs { justify-self: start; max-inline-size: 100%; }
 
