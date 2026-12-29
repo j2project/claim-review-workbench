@@ -2,6 +2,13 @@
 
 Notable changes to Claim Review. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.1.0] - 2026-12-28
+
+### Added
+
+- An opening band in amber, with a drawing of a claim and its marked line on wide screens.
+- Colors for the band in light, dark and high contrast mode.
+
 ## [1.0.0] - 2026-12-27
 
 The first release.
