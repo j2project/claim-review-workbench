@@ -49,6 +49,7 @@ function Queue({ state }: { state: State }) {
       <header className="intro">
         <h1>The AI points at a line. You read the record and decide.</h1>
         <p>{open.length === 0 ? 'Every claim is decided.' : open.length === 1 ? 'One claim is waiting.' : `${COUNT[open.length] ?? open.length} claims are waiting.`} Each flag sits beside the sentence that caused it, so you can check it in seconds. One flag is wrong, and one the AI couldn’t work out.</p>
+        <div className="sheet" aria-hidden="true"><i /><i /><i data-marked><IconTile icon="flag" tone="check" /></i><i /></div>
       </header>
       <div className="stack">
         <Tabs label="Claims" idBase="queue" value={view} onChange={setView} items={[{ key: 'open', label: 'To review', icon: 'inbox', count: open.length, tone: 'person' }, { key: 'done', label: 'Finished', icon: 'supported', count: done.length }]} />
