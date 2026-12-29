@@ -1,7 +1,29 @@
 /* Claim Review: only what this app needs beyond the shared system. */
-.intro { display: grid; gap: var(--space-3); max-inline-size: 62ch; }
+/* This app's own color is amber, for a line that needs a closer look. The tint goes behind text, the accent on drawings. */
+:root { --app-tint: var(--p-amber-tint-l); --app-accent: var(--p-amber-700); }
+[data-theme='dark'] { --app-tint: var(--p-amber-tint-d); --app-accent: var(--p-amber-400); }
+/* High contrast mode picks the text colors, so the tint has to follow. */
+@media (forced-colors: active) { :root { --app-tint: Canvas; --app-accent: CanvasText; } }
+/* The sheet is a claim, with the line the AI points at. */
+/* The band reaches both edges of the window. A border image does that without making the page scroll sideways. */
+.intro { display: grid; gap: var(--space-3); }
+.intro { margin-block-start: calc(-1 * clamp(1.25rem, 0.9rem + 1.4vw, 2.25rem)); padding-block: clamp(1.5rem, 1rem + 2vw, 2.75rem); background: var(--app-tint); border-image: conic-gradient(var(--app-tint) 0 0) fill 0 / 0 / 0 100vw; }
 .intro h1 { max-inline-size: 26ch; }
-.intro p { color: var(--text-secondary); }
+.intro p { color: var(--text-secondary); max-inline-size: 62ch; }
+.sheet { display: none; }
+@media (min-width: 60rem) {
+  .intro { grid-template-columns: minmax(0, 1fr) 23rem; column-gap: var(--space-12); }
+  .intro > :not(.sheet) { grid-column: 1; }
+  .sheet { display: grid; grid-area: 1 / 2 / span 2; align-content: start; gap: var(--space-1); margin-block-end: calc(-1 * clamp(1.5rem, 1rem + 2vw, 2.75rem)); padding: var(--space-5) var(--space-4) 0; border: 1px solid var(--border-decorative); border-block-end: 0; border-radius: var(--radius-md) var(--radius-md) 0 0; background: var(--surface-raised); box-shadow: var(--shadow-lift); clip-path: inset(-2rem -2rem 0 -4rem); }
+  .sheet i { position: relative; display: flex; justify-content: space-between; align-items: center; block-size: 2.25rem; padding-inline: var(--space-3); border-radius: var(--radius-sm); }
+  .sheet i::before, .sheet i::after { content: ''; block-size: 0.5rem; inline-size: 9rem; border-radius: 1rem; background: var(--border-decorative); }
+  .sheet i::after { inline-size: 2.5rem; }
+  .sheet i:nth-child(2)::before { inline-size: 11.5rem; }
+  .sheet i[data-marked] { background: var(--app-tint); }
+  .sheet i[data-marked]::before, .sheet i[data-marked]::after { background: var(--app-accent); }
+  .sheet .j-tile { position: absolute; inset-inline-start: -2.75rem; inset-block-start: -0.25rem; border: 2px solid var(--app-accent); background: var(--surface-raised); }
+}
+@media (forced-colors: active) { .sheet i::before, .sheet i::after { forced-color-adjust: none; } }
 .about-list { list-style: revert; padding-inline-start: 1.25em; display: grid; gap: var(--space-1); }
 .j-tabs { justify-self: start; max-inline-size: 100%; }
 
