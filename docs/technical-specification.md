@@ -1,6 +1,6 @@
 # Technical specification: Claim Review
 
-Version 1.0.0. A prototype on made-up data. Not for clinical use.
+Version 1.1.0. A prototype on made-up data. Not for clinical use.
 
 ## 1. Purpose and scope
 
