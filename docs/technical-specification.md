@@ -1,6 +1,6 @@
 # Technical specification: Claim Review
 
-Version 1.1.0. A prototype on made-up data. Not for clinical use.
+Version 1.2.0. A prototype on made-up data. Not for clinical use.
 
 ## 1. Purpose and scope
 
@@ -20,12 +20,15 @@ Show how AI can help a claim reviewer without making the decision for them.
 | C4 | Ask for a reason when the reviewer disagrees | Unit and browser tests |
 | C5 | Send a claim to a second reviewer if every line was removed, and never finish it as paid | Unit test across every claim |
 | C6 | Let the reviewer flag what the AI missed, and remove that flag again | Unit test |
-| C7 | Lock decisions once a claim is finished, and allow Undo | Unit and browser tests |
+| C7 | Lock decisions once a claim is finished, and allow Undo until it’s closed | Unit and browser tests |
 | C8 | Work without a mouse, and let people turn single-letter keys off | Browser test |
 | C9 | On a phone, open the evidence over the claim and return focus afterwards | Browser test |
-| C10 | Meet WCAG 2.2 AA in automated checks, light and dark, from 320 to 1440 px | Browser tests with axe |
+| C10 | Meet WCAG 2.2 AA in automated checks, light and dark, on a phone and a laptop, and fit 320 to 1440 px | Browser tests with axe |
 | C11 | Move focus to the next open flag after a decision, or to the finish bar | Browser test |
 | C12 | Never cover the finish bar with a message on a phone | Browser test |
+| C13 | Decide on one flag for each press of a key, also when the key is held | Browser test |
+| C14 | Accept fewer units than were billed, and never more | Unit and browser tests |
+| C15 | Keep every question about a line, and none about a line that was removed | Unit test |
 
 ## 3. How it’s built
 
