@@ -2,6 +2,26 @@
 
 Notable changes to Claim Review. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.2.0] - 2026-12-30
+
+### Added
+
+- A contributing guide, a security policy and a pull request template.
+
+### Changed
+
+- “Change the units” accepts a number from 1 up to one less than was billed. On a line with one unit it isn’t offered, because “Pay as billed” and “Remove this line” cover it.
+- The shared parts are version 1.2.0 of the library. A double-click on Undo takes back one change, a message that needs an answer stays, and the second half of a double-click presses nothing new.
+- Prettier formats every file, the lint rules use type information, and GitHub measures how much of the rules the unit tests run.
+
+### Fixed
+
+- Holding down A agreed with one flag after the other.
+- More units than were billed could be approved, and so could the same number as a “change”.
+- When two flags on one line asked a question, only the first was kept. A line that was removed still showed its question.
+- The message after turning a flag down said “paid as billed” even when another flag had changed the line.
+- If a screen breaks, a message and a button appear instead of an empty page.
+
 ## [1.1.0] - 2026-12-28
 
 ### Added

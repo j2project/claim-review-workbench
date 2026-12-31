@@ -13,3 +13,5 @@ Each row gives the choice, what was turned down, and what the choice gives up.
 | 7 | Undo stays on screen until it’s closed | Undo that fades after a few seconds | People notice mistakes late | Something stays at the bottom of the screen |
 | 8 | The introduction says that one flag is wrong | Letting people find out | It’s a demonstration, and a warned reader looks harder | It says less about how unwarned reviewers behave |
 | 9 | The opening band is amber, like a flag | A color that isn’t used anywhere else | Amber means “look closer” in this system, and that is the reviewer’s job | Amber is no longer only on flags, so every flag needs its word and its drawing |
+| 10 | The units can only go down | Any number | Paying more than was billed isn’t a correction a reviewer should make alone. An early version allowed it | Someone who finds too few units billed has to ask the provider |
+| 11 | A held key moves, and never decides | The same repeat for every key | A tired hand rests on a key, and the next flag has the same letter for yes | Someone who agrees with every flag has to press once for each |

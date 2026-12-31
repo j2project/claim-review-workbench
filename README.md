@@ -4,7 +4,7 @@
 
 AI points at the lines of a medical claim worth a second look. A person reads the record and decides.
 
-**[Try it](https://j2project.github.io/claim-review-workbench/)** · [Technical specification](docs/technical-specification.md) · [Design decisions](docs/design-decisions.md) · [Release notes](docs/releases/1.1.0.md)
+**[Try it](https://j2project.github.io/claim-review-workbench/)** · [Technical specification](docs/technical-specification.md) · [Design decisions](docs/design-decisions.md) · [Release notes](docs/releases/1.2.0.md)
 
 ![Five claims, each with a word and a drawing for what the AI noticed](docs/images/claims.png)
 
@@ -16,7 +16,7 @@ A claim reviewer has a bill on one screen and forty pages of notes on another. A
 
 ## What I designed
 
-Each flag sits beside the sentence that caused it, so checking takes one look. The reviewer agrees, chooses something else, or turns the flag down with a reason. The total updates as they go, and every step is written into the claim’s history.
+Each flag sits beside the sentence that caused it, so checking takes one look. The reviewer agrees, chooses something else, or turns the flag down with a reason. The total updates as they go, and every decision is written into the claim’s history. Undo takes the last step out again, along with its line in the history.
 
 Two of the flags are there to test you. In one the AI is wrong, because the note describes the treatment in different words. In the other it can’t tell, and says so. When the AI has no evidence to show, the screen doesn’t push any answer: all the choices look the same.
 
@@ -49,7 +49,7 @@ npm install
 npm run dev
 ```
 
-`npm run check` runs everything: types, lint, unit tests, the build and the browser tests. The browser tests look for WCAG 2.2 AA problems in light and dark, and they check the layout at five widths from 320 to 1440 px. They use the Chrome on your computer.
+`npm run check` runs everything: formatting, types, lint, unit tests, the build and the browser tests. The browser tests look for WCAG 2.2 AA problems in light and dark, and they check the layout at five widths from 320 to 1440 px. They use the Chrome on your computer.
 
 ## Limits
 

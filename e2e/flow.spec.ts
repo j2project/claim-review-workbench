@@ -35,6 +35,46 @@ test('works from the keyboard alone', async ({ page }) => {
   await expect(page.getByRole('dialog')).toBeHidden();
 });
 
+test('a key that is held down decides on one flag, not on the next', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/#/claim/CLM-2057');
+  await page.getByRole('heading', { name: 'What to look at' }).waitFor();
+  // Playwright marks every press after the first as a repeat, the way a keyboard does.
+  for (let i = 0; i < 4; i++) await page.keyboard.down('a');
+  await page.keyboard.up('a');
+  await expect(page.getByText('You agreed: pay 3 units.')).toBeVisible();
+  await expect(page.locator('#flag-2057-2')).toHaveAttribute('data-state', 'draft');
+  // A new press is a new decision.
+  await page.keyboard.press('a');
+  await expect(page.locator('#flag-2057-2')).toHaveAttribute('data-state', 'checked');
+});
+
+test('nobody can pay for more units than were billed', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/#/claim/CLM-2057');
+  await page.getByRole('button', { name: 'Something else' }).first().click();
+  const dialog = page.getByRole('dialog');
+  await dialog.getByRole('radio', { name: /Change the units/ }).check();
+  await dialog.getByRole('textbox', { name: 'Your reason' }).fill('Counted again');
+  for (const units of ['9', '4']) {
+    await dialog.getByRole('textbox', { name: 'Units to pay' }).fill(units);
+    await dialog.getByRole('button', { name: 'Save my choice' }).click();
+    await expect(dialog.getByText('at least 1 and below 4')).toBeVisible();
+  }
+  await dialog.getByRole('textbox', { name: 'Units to pay' }).fill('2');
+  await dialog.getByRole('button', { name: 'Save my choice' }).click();
+  await expect(page.getByText('You chose: pay 2 units.')).toBeVisible();
+});
+
+test('Undo is still there after a minute', async ({ page }) => {
+  await page.clock.install();
+  await page.goto('/#/claim/CLM-2041');
+  await finishTwice(page);
+  await expect(page.getByRole('button', { name: 'Undo' })).toBeVisible();
+  await page.clock.fastForward(60_000);
+  await expect(page.getByRole('button', { name: 'Undo' })).toBeVisible();
+});
+
 test('finishing can be undone, and stays offered until it is closed', async ({ page }) => {
   await page.goto('/#/claim/CLM-2041');
   await finishTwice(page);

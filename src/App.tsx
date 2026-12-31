@@ -25,6 +25,7 @@ import {
   payable,
   removeOwn,
   reopen,
+  results,
   undecided,
 } from './domain';
 import type { Claim, Outcome, State } from './domain';
@@ -195,10 +196,17 @@ function Workbench() {
 
   const moves: Moves = {
     decide: (flag, d) => {
+      const after = decide(state, claim, flag.id, d);
+      if (after === state) return;
+      const line = results(after, claim).find((r) => r.line.id === flag.lineId);
       const fix = d.by === 'agree' ? flag.suggest : d.by === 'change' ? d.fix : null;
       const text = fix
         ? `Decided: ${describe(fix).toLowerCase()}.`
-        : 'Flag turned down. The line is paid as billed.';
+        : line?.changed
+          ? 'Flag turned down. Another flag still changes this line.'
+          : line?.asked
+            ? 'Flag turned down. The question about this line stays.'
+            : 'Flag turned down. The line is paid as billed.';
       change((s) => decide(s, claim, flag.id, d), text);
       notify({ tone: 'person', text, undo });
     },
