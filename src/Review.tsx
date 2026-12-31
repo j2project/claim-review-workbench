@@ -34,6 +34,7 @@ import {
   payable,
   results,
   undecided,
+  validUnits,
 } from './domain';
 import type { Claim, Decision, Fix, Flag, FlagKind, State } from './domain';
 
@@ -177,7 +178,7 @@ function FixDialog({
   const [reason, setReason] = useState('');
   const [tried, setTried] = useState(false);
   const n = Number(count);
-  const badUnits = choice === 'units' && !(Number.isInteger(n) && n > 0 && n < 1000);
+  const badUnits = choice === 'units' && !validUnits(n, { units });
   const words: Record<Choice, { label: string; hint: string }> = {
     keep: { label: 'Pay as billed', hint: 'The line is right' },
     remove: { label: 'Remove this line', hint: 'It shouldn’t be paid on this claim' },
@@ -217,7 +218,10 @@ function FixDialog({
       <p>{intro}</p>
       <Choices
         legend="What should happen to this line?"
-        options={options.map((k) => ({ key: k, ...words[k] }))}
+        // A line with one unit has nothing between paying it and removing it.
+        options={options
+          .filter((k) => k !== 'units' || units > 1)
+          .map((k) => ({ key: k, ...words[k] }))}
         value={choice}
         onChange={setChoice}
         error={tried && !choice ? 'Choose one first.' : undefined}
@@ -227,7 +231,9 @@ function FixDialog({
           label="Units to pay"
           value={count}
           onChange={setCount}
-          error={tried && badUnits ? 'Use a whole number, 1 or more.' : undefined}
+          error={
+            tried && badUnits ? `Use a whole number, at least 1 and below ${units}.` : undefined
+          }
         />
       )}
       <TextField
@@ -590,6 +596,8 @@ export function Review({
       const i = flags.findIndex((f) => f.id === at);
       const flag = flags[i];
       const key = e.key.toLowerCase();
+      // A key that is held down may move through the flags. It must never decide on the next one.
+      if (e.repeat && key !== 'j' && key !== 'k') return;
       if (key === 'j') go(flags[Math.min(i + 1, flags.length - 1)]);
       else if (key === 'k') go(flags[Math.max(i - 1, 0)]);
       else if (key === '?') setHelp(true);

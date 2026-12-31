@@ -101,6 +101,7 @@ export interface LineResult {
   units: number;
   cents: number;
   removed: boolean;
+  /** Every question about this line, one after the other. */
   asked: string | null;
   changed: boolean;
 }
@@ -112,13 +113,14 @@ export function results(s: State, c: Claim): readonly LineResult[] {
       .map((f) => fixFor(f, s.decisions[f.id]));
     const removed = fixes.some((f) => f?.do === 'remove');
     const units = fixes.reduce((n, f) => (f?.do === 'units' ? f.units : n), line.units);
-    const ask = fixes.find((f) => f?.do === 'ask');
+    const questions = fixes.flatMap((f) => (f?.do === 'ask' ? [f.question] : []));
     return {
       line,
       units,
       removed,
       cents: removed ? 0 : units * line.cents,
-      asked: ask?.do === 'ask' ? ask.question : null,
+      // A line that was removed has nothing left to ask about.
+      asked: removed || questions.length === 0 ? null : questions.join(' '),
       changed: removed || units !== line.units,
     };
   });
@@ -133,7 +135,7 @@ export function outcomeOf(s: State, c: Claim): Outcome | null {
   const r = results(s, c);
   // Paying nothing is a denial, whatever the button says. One person can't decide that here.
   if (r.every((x) => x.removed)) return 'Send for a second review';
-  if (r.some((x) => x.asked && !x.removed)) return 'Ask the provider';
+  if (r.some((x) => x.asked)) return 'Ask the provider';
   return r.some((x) => x.changed) ? 'Pay with changes' : 'Pay as billed';
 }
 
@@ -144,10 +146,11 @@ const record = (s: State, claim: string, text: string): State['log'] => [
 
 export function decide(s: State, c: Claim, flagId: string, d: Decision): State {
   const flag = flagsOf(s, c).find((f) => f.id === flagId);
-  if (!flag || s.finished[c.id]) return s;
+  const line = c.lines.find((l) => l.id === flag?.lineId);
+  if (!flag || !line || s.finished[c.id]) return s;
   if (d.by === 'agree' && !flag.suggest) return s;
   if (d.by !== 'agree' && !d.reason.trim()) return s;
-  if (d.by === 'change' && d.fix.do === 'units' && !validUnits(d.fix.units)) return s;
+  if (d.by === 'change' && d.fix.do === 'units' && !validUnits(d.fix.units, line)) return s;
   const words =
     d.by === 'agree'
       ? `Agreed: ${flag.title}`
@@ -167,7 +170,7 @@ export function reopen(s: State, c: Claim, flagId: string): State {
 export function addOwn(s: State, c: Claim, lineId: string, fix: Fix, reason: string): State {
   const line = c.lines.find((l) => l.id === lineId);
   if (!line || !reason.trim() || s.finished[c.id] || fix.do === 'keep') return s;
-  if (fix.do === 'units' && !validUnits(fix.units)) return s;
+  if (fix.do === 'units' && !validUnits(fix.units, line)) return s;
   const id = `${c.id}-yours-${s.log.length + 1}`;
   const flag = {
     id,
@@ -209,7 +212,9 @@ export function finish(s: State, c: Claim): State {
   };
 }
 
-export const validUnits = (n: number) => Number.isInteger(n) && n > 0 && n < 1000;
+/** Fewer units than were billed, and at least one. Paying them all is “Pay as billed”, and paying none is “Remove this line”. */
+export const validUnits = (n: number, line: Pick<ClaimLine, 'units'>) =>
+  Number.isInteger(n) && n > 0 && n < line.units;
 
 export function describe(f: Fix): string {
   switch (f.do) {

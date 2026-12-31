@@ -31,6 +31,26 @@ export const VIEWS: readonly View[] = [
       await p.getByRole('button', { name: 'Save my choice' }).click();
     },
   },
+  {
+    name: 'Second review',
+    path: '/#/claim/CLM-2078',
+    go: async (p) => {
+      await button(p, 'Choose').click();
+      await p.getByRole('radio', { name: /Remove this line/ }).check();
+      await p.getByRole('textbox', { name: 'Your reason' }).fill('The sheet can’t be read');
+      await button(p, 'Save my choice').click();
+      await button(p, 'Send for a second review').click();
+    },
+  },
+  {
+    name: 'Keyboard help',
+    path: '/#/claim/CLM-2041',
+    go: async (p) => {
+      await p.getByRole('heading', { name: 'What to look at' }).waitFor();
+      await p.keyboard.press('?');
+      await p.getByRole('dialog').waitFor();
+    },
+  },
   { name: 'No flags', path: '/#/claim/CLM-2085' },
   { name: 'Finished', path: '/#/claim/CLM-2041', go: finishTwice },
 ];
