@@ -69,7 +69,9 @@ test.describe('with motion on', () => {
     await expect(page.getByRole('heading', { name: 'What to look at' })).toBeVisible();
     await page.getByRole('link', { name: 'All claims' }).click();
     await page.getByRole('link', { name: /Lakeside/ }).click();
-    await expect(page.getByRole('heading', { name: 'What to look at' })).toBeVisible({ timeout: 900 });
+    await expect(page.getByRole('heading', { name: 'What to look at' })).toBeVisible({
+      timeout: 900,
+    });
   });
 });
 
