@@ -144,7 +144,7 @@ function Record({
           ))}
         </article>
       </div>
-      {active && active.evidence.length === 0 && active.kind !== 'yours' && (
+      {active?.evidence.length === 0 && active.kind !== 'yours' && (
         <p className="small muted">
           Nothing is highlighted, because the AI found no matching passage. Read the whole note.
         </p>
