@@ -1,6 +1,6 @@
 # Technical specification: Claim Review
 
-Version 1.2.0. A prototype on made-up data. Not for clinical use.
+Version 1.2.1. A prototype on made-up data. Not for clinical use.
 
 ## 1. Purpose and scope
 
@@ -29,6 +29,7 @@ Show how AI can help a claim reviewer without making the decision for them.
 | C13 | Decide on one flag for each press of a key, also when the key is held | Browser test |
 | C14 | Accept fewer units than were billed, and never more | Unit and browser tests |
 | C15 | Keep every question about a line, and none about a line that was removed | Unit test |
+| C16 | Say in words that a flag is the AI’s draft until a person decides, and never say it of a person’s own flag | Browser test |
 
 ## 3. How it’s built
 
@@ -75,12 +76,13 @@ The claims are constants in `claims.ts`, with invented codes. The theme and the 
 ## 6. Accessibility
 
 - Each flag has a word, a drawing and a color.
+- A flag that nobody has checked says so in words, not only with its dashed border.
 - Single-letter keys work only outside text fields and dialogs, and there is a switch to turn them off (WCAG 2.1.4).
 - After a decision, focus moves to the next open flag.
 - A crossed-out number is also read out as “Billed”.
 - The finish button stays reachable while it’s blocked, and says why.
 
-Still to do: a full pass with a screen reader, and a test with people who use assistive technology.
+Still to do: a pass with a screen reader, and a test with people who use assistive technology.
 
 ## 7. Interaction
 

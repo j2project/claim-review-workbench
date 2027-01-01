@@ -18,6 +18,43 @@ test('a reviewer catches the AI being wrong, and the claim is paid correctly', a
   await expect(page.getByText('4 to 3 units')).toBeVisible();
 });
 
+test('C16 each AI flag says in words that nobody has checked it, until somebody has', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const words = 'AI draft, not checked yet';
+  await page.goto('/#/claim/CLM-2057');
+  const first = page.locator('#flag-2057-1'),
+    second = page.locator('#flag-2057-2');
+  // As a screen reader is given it: the words are there, and they come before the flag’s name.
+  await expect(first).toMatchAriaSnapshot(`
+    - listitem:
+      - paragraph: AI draft, not checked yet
+      - heading /units/ [level=3]
+  `);
+  await expect(second).toContainText(words);
+  await page.getByRole('button', { name: 'Pay 3 units' }).click();
+  await expect(first).toContainText('You agreed');
+  await expect(first).not.toContainText(words);
+  await expect(second).toContainText(words);
+  await first.getByRole('button', { name: 'Decide again' }).click();
+  await expect(first).toContainText(words);
+
+  // Also when the AI can't tell: it still raised the flag.
+  await page.goto('/#/claim/CLM-2078');
+  await expect(page.locator('.flag')).toContainText(words);
+
+  // A flag that a person adds is theirs.
+  await page.goto('/#/claim/CLM-2085');
+  await page.getByRole('button', { name: 'Flag line 1 yourself' }).click();
+  const dialog = page.getByRole('dialog');
+  await dialog.getByRole('radio', { name: /Remove this line/ }).check();
+  await dialog.getByRole('textbox', { name: 'Your reason' }).fill('Not in the note');
+  await dialog.getByRole('button', { name: 'Save my choice' }).click();
+  await expect(page.locator('.flag')).toContainText('Flagged by you');
+  await expect(page.locator('.flag')).not.toContainText(words);
+});
+
 test('works from the keyboard alone', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/#/claim/CLM-2057');

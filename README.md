@@ -6,7 +6,7 @@
 
 AI points at the lines of a medical claim worth a second look. A person reads the record and decides.
 
-**[Try it](https://j2project.github.io/claim-review-workbench/)** · [Technical specification](docs/technical-specification.md) · [Design decisions](docs/design-decisions.md) · [Release notes](docs/releases/1.2.0.md)
+**[Try it](https://j2project.github.io/claim-review-workbench/)** · [Technical specification](docs/technical-specification.md) · [Design decisions](docs/design-decisions.md) · [Release notes](docs/releases/1.2.1.md)
 
 ![Five claims, each with a word and a drawing for what the AI noticed](docs/images/claims.png)
 

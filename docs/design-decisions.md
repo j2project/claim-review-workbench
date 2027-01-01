@@ -15,3 +15,4 @@ Each row gives the choice, what was turned down, and what the choice gives up.
 | 9 | The opening band is amber, like a flag | A color that isn’t used anywhere else | Amber means “look closer” in this system, and that is the reviewer’s job | Amber is no longer only on flags, so every flag needs its word and its drawing |
 | 10 | The units can only go down | Any number | Paying more than was billed isn’t a correction a reviewer should make alone. An early version allowed it | Someone who finds too few units billed has to ask the provider |
 | 11 | A held key moves, and never decides | The same repeat for every key | A tired hand rests on a key, and the next flag has the same letter for yes | Someone who agrees with every flag has to press once for each |
+| 12 | An open flag says “AI draft, not checked yet” | A dashed border alone | A border can’t be heard, and not everyone who sees it knows what it means | One more line on every open flag |

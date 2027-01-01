@@ -2,6 +2,16 @@
 
 Notable changes to Claim Review. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.2.1] - 2027-01-01
+
+### Changed
+
+- The shared parts are version 1.3.0 of the library. Closing a message with the keyboard puts focus back on the control you came from, a tooltip keeps clear of the control in use where there’s room, and tabs wrap on a phone.
+
+### Fixed
+
+- No words on the card said that a flag was an AI draft that nobody had checked. The card now says “AI draft, not checked yet” until a person decides.
+
 ## [1.2.0] - 2026-12-30
 
 ### Added
