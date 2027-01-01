@@ -82,7 +82,7 @@ The claims are constants in `claims.ts`, with invented codes. The theme and the 
 - A crossed-out number is also read out as “Billed”.
 - The finish button stays reachable while it’s blocked, and says why.
 
-Still to do: a full pass with a screen reader, and a test with people who use assistive technology.
+Still to do: a pass with a screen reader, and a test with people who use assistive technology.
 
 ## 7. Interaction
 

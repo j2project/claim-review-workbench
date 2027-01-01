@@ -26,7 +26,12 @@ test('C16 each AI flag says in words that nobody has checked it, until somebody 
   await page.goto('/#/claim/CLM-2057');
   const first = page.locator('#flag-2057-1'),
     second = page.locator('#flag-2057-2');
-  await expect(first).toContainText(words);
+  // As a screen reader is given it: the words are there, and they come before the flag’s name.
+  await expect(first).toMatchAriaSnapshot(`
+    - listitem:
+      - paragraph: AI draft, not checked yet
+      - heading /units/ [level=3]
+  `);
   await expect(second).toContainText(words);
   await page.getByRole('button', { name: 'Pay 3 units' }).click();
   await expect(first).toContainText('You agreed');

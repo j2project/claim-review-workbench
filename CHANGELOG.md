@@ -6,11 +6,11 @@ Notable changes to Claim Review. The format follows [Keep a Changelog](https://k
 
 ### Changed
 
-- The shared parts are version 1.3.0 of the library. Closing a message with the keyboard puts focus back where it was, a tooltip stays clear of the control in use, and tabs wrap on a phone.
+- The shared parts are version 1.3.0 of the library. Closing a message with the keyboard puts focus back on the control you came from, a tooltip keeps clear of the control in use where there’s room, and tabs wrap on a phone.
 
 ### Fixed
 
-- Only a dashed border said that a flag was the AI’s and that nobody had checked it. The card now says “AI draft, not checked yet” until a person decides.
+- No words on the card said that a flag was an AI draft that nobody had checked. The card now says “AI draft, not checked yet” until a person decides.
 
 ## [1.2.0] - 2026-12-30
 
