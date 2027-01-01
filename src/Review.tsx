@@ -360,6 +360,13 @@ function FlagCard({
       tabIndex={-1}
       onFocus={onFocus}
     >
+      {/* In words what the dashed border says, for anyone who can't see it. */}
+      {!decision && flag.kind !== 'yours' && (
+        <p className="j-draft__who">
+          <Icon name="assistant" size="s" />
+          AI draft, not checked yet
+        </p>
+      )}
       <div className="row row--between">
         <Badge tone={decision ? 'person' : k.tone} icon={k.icon} tip={k.tip}>
           {k.word}
