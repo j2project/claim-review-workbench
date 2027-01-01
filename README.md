@@ -2,6 +2,8 @@
 
 # Claim Review
 
+[![Check and publish](https://github.com/j2project/claim-review-workbench/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/j2project/claim-review-workbench/actions/workflows/check.yml)
+
 AI points at the lines of a medical claim worth a second look. A person reads the record and decides.
 
 **[Try it](https://j2project.github.io/claim-review-workbench/)** · [Technical specification](docs/technical-specification.md) · [Design decisions](docs/design-decisions.md) · [Release notes](docs/releases/1.2.0.md)
@@ -45,7 +47,7 @@ One person can’t turn down a whole claim here. If every line is removed, the c
 You need Node 22 or newer. There’s no account to create and no key to add.
 
 ```console
-npm install
+npm ci
 npm run dev
 ```
 
